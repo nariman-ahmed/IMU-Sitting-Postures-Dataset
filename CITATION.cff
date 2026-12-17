@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use this code or the dataset, please cite both the accompanying paper and the dataset record."
+title: "Code for: Sitting posture dataset from Egyptian university students using four wearable inertial measurement units"
+type: software
+authors:
+  - family-names: Ali
+    given-names: Ayat
+    affiliation: "Department of Systems and Biomedical Engineering, Faculty of Engineering, Cairo University, Giza, Egypt"
+  - family-names: Shehata
+    given-names: Biatriss
+    affiliation: "Department of Systems and Biomedical Engineering, Faculty of Engineering, Cairo University, Giza, Egypt"
+  - family-names: Elsayed
+    given-names: Nariman
+    affiliation: "Department of Systems and Biomedical Engineering, Faculty of Engineering, Cairo University, Giza, Egypt"
+  - family-names: Emad
+    given-names: Malak
+    affiliation: "Department of Systems and Biomedical Engineering, Faculty of Engineering, Cairo University, Giza, Egypt"
+  - family-names: Mohamed
+    given-names: Saif
+    affiliation: "Department of Systems and Biomedical Engineering, Faculty of Engineering, Cairo University, Giza, Egypt"
+  - family-names: Youssef
+    given-names: Aliaa Rehan
+    email: Aliaa.rehan@eng.cu.edu.eg
+    affiliation: "Department of Systems and Biomedical Engineering, Faculty of Engineering, Cairo University, Giza, Egypt"
+repository-code: "https://github.com/nariman-ahmed/IMU-Sitting-Postures-Dataset"
+license: MIT
+date-released: "2026-12-27"
+# Dataset record (CC BY 4.0), Zenodo version v3. The concept DOI 10.5281/zenodo.25219375
+# always points to the latest version.
+references:
+  - type: dataset
+    title: "IMU Sitting Postures Dataset"
+    year: 2026
+    publisher:
+      name: Zenodo
+    doi: "10.5281/zenodo.25241574"
+    license: CC-BY-4.0
+    authors:
+      - family-names: Ali
+        given-names: Ayat
+      - family-names: Shehata
+        given-names: Biatriss
+      - family-names: Elsayed
+        given-names: Nariman
+      - family-names: Emad
+        given-names: Malak
+      - family-names: Mohamed
+        given-names: Saif
+      - family-names: Youssef
+        given-names: Aliaa Rehan

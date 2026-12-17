@@ -1,0 +1,13 @@
+# Python 3.10 or 3.11. Install with:  pip install -r requirements.txt
+# NOTE: replace the ranges below with the exact versions you ran
+# (check with `pip list`) before pushing, so results are reproducible.
+
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+scikit-learn>=1.2
+tensorflow>=2.12,<2.16
+matplotlib>=3.7
+
+# to open and run the notebook
+jupyterlab>=4.0
