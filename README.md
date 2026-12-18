@@ -1,7 +1,7 @@
 # IMU Sitting Postures Dataset – code
 
 Code accompanying the paper **"Sitting posture dataset from Egyptian university
-students using four wearable inertial measurement units"** (Scientific Data).
+students using four wearable inertial measurement units"**.
 
 The dataset itself (raw recordings of 46 participants, with participant, trial and
 sensor metadata) is hosted on Zenodo and is **not** stored in this repository:
@@ -29,7 +29,7 @@ wide-format, checks their signal integrity, and runs the baseline classifier
 
 ## Pipeline
 
-**Step 0 – Install**
+**Step 0 – Install** (Python 3.10)
 ```bash
 pip install -r requirements.txt
 ```
@@ -53,8 +53,7 @@ In the raw `data_0.csv`, the four Bluetooth sensors are interleaved in order of
 reception and have no shared clock. The script separates the sensors using their MAC
 address (`sensor_map.csv`), keeps the first 1,500 samples (30 s at 50 Hz) of each
 sensor, and places the four sensors side by side. Row *k* holds the *k*-th sample of
-every sensor, so alignment is **by sample order, not by timestamp** (see the paper's
-Methods for the assumptions and limitations of this approach).
+every sensor, so alignment is **by sample order, not by timestamp**.
 
 It writes:
 - `wide_data/<posture_code>_<posture_name>/participant_XX_trial_YY.csv`
