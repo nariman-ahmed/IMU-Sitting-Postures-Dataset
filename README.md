@@ -29,7 +29,7 @@ wide-format, checks their signal integrity, and runs the baseline classifier
 
 ## Pipeline
 
-**Step 0 – Install** (Python 3.10)
+**Step 0 – Install** (Python 3.11)
 ```bash
 pip install -r requirements.txt
 ```
