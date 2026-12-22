@@ -11,7 +11,8 @@ sensor metadata) is hosted on Zenodo and is **not** stored in this repository:
 > v3, https://doi.org/10.5281/zenodo.25241574
 
 This repository contains the code that converts the raw recordings into a
-wide-format, checks their signal integrity, and runs the baseline classifier
+wide-format, checks their signal integrity, computes the technical-validation
+statistics (signal quality and repeated-measures tests across postures), and runs the baseline classifier
 (Leave-One-Subject-Out cross-validation). Please cite both the paper and the dataset
 (see `CITATION.cff`).
 
@@ -19,9 +20,10 @@ wide-format, checks their signal integrity, and runs the baseline classifier
 
 ```
 ├── scripts/
-│   └── make_wide_and_diagnostics.py   raw -> wide-format files + per-trial diagnostics
+│   └── make_wide_and_diagnostics.py       raw -> wide-format files + per-trial diagnostics
+│   └── technical_validation_stats.py      signal quality indicators + repeated-measures statistics
 ├── notebooks/
-│   └── loso_evaluation.ipynb          preprocessing + LOSO baseline CNN
+│   └── loso_evaluation.ipynb              preprocessing + LOSO baseline CNN
 ├── requirements.txt
 ├── CITATION.cff
 └── LICENSE
@@ -60,6 +62,27 @@ It writes:
 - `wide_data/trial_diagnostics.csv`: for every trial, sensor and signal group, the
   percentage of missing samples, the High-Frequency Energy Ratio and the Spike MAD %,
   with flags where the thresholds described in the paper are exceeded.
+
+**Step 3 – Technical-validation statistics**
+```bash
+python scripts/technical_validation_stats.py --data-dir zenodo_files --out-dir stats_out
+```
+This script reads the raw `data_0.csv` recordings of all 46 participants (it does not
+use the wide files) and computes the statistics reported in the Technical Validation
+section of the paper:
+- a signal smoothness index and dropout rate for every trial, sensor and channel
+  (`trial_quality.csv`, `table_smoothness_dropout_paper_format.csv`);
+- Friedman tests across the six postures for every channel, with Kendall's W and
+  bootstrap 95% confidence intervals (`table_friedman_paper_format.csv`);
+- Wilcoxon signed-rank tests for the 15 posture pairs, with median differences,
+  confidence intervals and rank-biserial correlations
+  (`Supplementary_Table_S1_pairwise.csv`);
+- an audit of recording structure and timing (`timing_audit.csv`) and a check of
+  quaternions against Euler angles (`quaternion_vs_euler_check.csv`).
+
+Results are written to `all_participants/` and, as a sensitivity analysis without
+Participant 29, to `excluding_participant_29/`. The paper reports the
+all-participants results. A summary of the main numbers is in `manuscript_numbers.txt`.
 
 **Step 3 – Run the baseline.** Open `notebooks/loso_evaluation.ipynb`, set the path to
 `wide_data` in the first cell, and run all cells. The notebook applies the
