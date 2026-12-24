@@ -205,6 +205,9 @@ def process_participant(p, files, posture_of, macs, n_win):
             ts = secs(rows[tcol])
             span = ts[-1] - ts[0] if len(ts) > 1 else np.nan
             cov = ts[min(len(ts), n_win or len(ts)) - 1] - ts[0]
+            # full-recording acceleration, for the check against the sensor's +-16 g range
+            acc = rows[[cols[("Acceleration", a)] for a in "XYZ"]].apply(pd.to_numeric, errors="coerce").to_numpy(float)
+            acc = acc[np.isfinite(acc).all(axis=1)]
             kin = rows[[cols[("Acceleration", "X")], cols[("Angular velocity", "X")],
                         cols[("Euler angle", "X")]]].apply(pd.to_numeric, errors="coerce").to_numpy(float)
             timing.append(dict(participant=p, trial=t, sensor=loc, rows=len(rows),
@@ -214,7 +217,12 @@ def process_participant(p, files, posture_of, macs, n_win):
                                seconds_covered_by_window=cov,
                                unique_chip_times=rows[ccol].astype(str).str.strip().nunique(),
                                pct_row_equals_previous=100 * np.mean(np.all(kin[1:] == kin[:-1], axis=1)) if len(kin) > 1 else np.nan,
-                               pct_row_equals_two_back=100 * np.mean(np.all(kin[2:] == kin[:-2], axis=1)) if len(kin) > 2 else np.nan))
+                               pct_row_equals_two_back=100 * np.mean(np.all(kin[2:] == kin[:-2], axis=1)) if len(kin) > 2 else np.nan,
+                               acc_min=acc.min() if len(acc) else np.nan,
+                               acc_max=acc.max() if len(acc) else np.nan,
+                               acc_samples=len(acc),
+                               acc_samples_beyond_2g=int(np.any(np.abs(acc) > 2, axis=1).sum()),
+                               acc_norm_median=float(np.median(np.linalg.norm(acc, axis=1))) if len(acc) else np.nan))
             # ---- per-channel quality
             for (f, a), x in arr.items():
                 fin = np.isfinite(x)
@@ -535,7 +543,21 @@ def main():
 
     stage("quality", quality_stage)
     stage("timing", timing_stage)
+    def accel_stage():
+        # raw acceleration range over the full recordings of all participants
+        tt = t[t.sensor != "ALL"]
+        lines.append("")
+        lines.append("=== RAW ACCELERATION RANGE (full recordings, all participants; sensor range +-16 g) ===")
+        lines.append(f"Minimum {tt.acc_min.min():.2f} g, maximum {tt.acc_max.max():.2f} g")
+        lines.append(f"Samples with any axis beyond +-2 g: {100 * tt.acc_samples_beyond_2g.sum() / tt.acc_samples.sum():.4f}%")
+        big = int(((tt.acc_max > 4) | (tt.acc_min < -4)).sum())
+        lines.append(f"Sensor-trials with any axis beyond +-4 g: {big} of {len(tt)}")
+        m = tt.acc_norm_median
+        lines.append(f"Median acceleration magnitude per sensor-trial: {m.median():.2f} g "
+                     f"(IQR {m.quantile(.25):.2f}-{m.quantile(.75):.2f})")
+
     stage("quaternion", quat_stage)
+    stage("acceleration", accel_stage)
     stage("cohort all46", lambda: run_cohort(med, "all_participants", out, lines))
     stage("cohort excl29", lambda: run_cohort(med[med.participant != 29], "excluding_participant_29", out, lines))
 
