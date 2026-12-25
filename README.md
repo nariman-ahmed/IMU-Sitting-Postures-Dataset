@@ -20,7 +20,7 @@ statistics (signal quality and repeated-measures tests across postures), and run
 
 ```
 ├── scripts/
-│   └── make_wide_and_diagnostics.py       raw -> wide-format files + per-trial diagnostics
+│   ├── make_wide_and_diagnostics.py       raw -> wide-format files + per-trial diagnostics
 │   └── technical_validation_stats.py      signal quality indicators + repeated-measures statistics
 ├── notebooks/
 │   └── loso_evaluation.ipynb              preprocessing + LOSO baseline CNN
@@ -84,7 +84,7 @@ Results are written to `all_participants/` and, as a sensitivity analysis withou
 Participant 29, to `excluding_participant_29/`. The paper reports the
 all-participants results. A summary of the main numbers is in `manuscript_numbers.txt`.
 
-**Step 3 – Run the baseline.** Open `notebooks/loso_evaluation.ipynb`, set the path to
+**Step 4 – Run the baseline.** Open `notebooks/loso_evaluation.ipynb`, set the path to
 `wide_data` in the first cell, and run all cells. The notebook applies the
 preprocessing pipeline of the paper (Table 6), cuts the signals into 4-second windows
 (200 samples, 50 % overlap), and evaluates a CNN with Leave-One-Subject-Out

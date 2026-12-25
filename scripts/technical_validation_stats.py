@@ -1,22 +1,9 @@
 #!/usr/bin/env python3
 """
-Technical Validation statistics for the IMU sitting-posture paper
-(reviewer comments R1.8, R1.m2, R2.1, R2.4, R3.5, R3.6, R4.13, E8).
-
 RUN ONCE:
-    python technical_validation_stats.py --data-dir "C:/Users/<you>/Desktop/trials"
+    python technical_validation_stats.py
 
-Needs: numpy pandas scipy   (pip install numpy pandas scipy)
-
-The folder given to --data-dir holds participant_01 ... participant_46.
-trials.tsv and sensor_map.csv are looked for in that folder, its parent, and its
-grandparent (or give --trials / --sensor-map). If sensor_map.csv is not found, the
-four MAC addresses from the Zenodo record are used.
-
-Everything is written to --out-dir (default: stats_out next to the script).
-Every stage is wrapped so one failure does not stop the others; read run_log.txt.
-Afterwards send back the WHOLE stats_out folder (or at least manuscript_numbers.txt
-and the CSV files).
+Needs: numpy pandas scipy
 """
 import argparse, re, sys, time, traceback, warnings
 from itertools import combinations
@@ -461,7 +448,6 @@ def main():
             log(f"!! participant {p}: folder missing")
             continue
         # layout: trials/participant_01/participant_01/participant_01_trial_01/data_0.csv
-        # (found recursively, so the doubled participant folder does not matter)
         files = {}
         for f in pdirs[p].rglob("data_0.csv"):
             rel = f.relative_to(pdirs[p]).parts[:-1]
