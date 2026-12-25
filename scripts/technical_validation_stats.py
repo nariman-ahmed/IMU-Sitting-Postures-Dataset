@@ -536,6 +536,7 @@ def main():
         lines.append("=== RAW ACCELERATION RANGE (full recordings, all participants; sensor range +-16 g) ===")
         lines.append(f"Minimum {tt.acc_min.min():.2f} g, maximum {tt.acc_max.max():.2f} g")
         lines.append(f"Samples with any axis beyond +-2 g: {100 * tt.acc_samples_beyond_2g.sum() / tt.acc_samples.sum():.4f}%")
+        lines.append(f"Sensor-trials with any axis beyond +-2 g: {int((tt.acc_samples_beyond_2g > 0).sum())} of {len(tt)}")
         big = int(((tt.acc_max > 4) | (tt.acc_min < -4)).sum())
         lines.append(f"Sensor-trials with any axis beyond +-4 g: {big} of {len(tt)}")
         m = tt.acc_norm_median
